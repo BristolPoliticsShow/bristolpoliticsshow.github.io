@@ -1,8 +1,58 @@
 {
-  "updated": "2026-11-29T01:00:08Z",
-  "weekCount": 26,
-  "itemCount": 254,
+  "updated": "2026-12-05T16:46:21Z",
+  "weekCount": 27,
+  "itemCount": 263,
   "weeks": [
+    {
+      "date": "Friday 4 December 2026",
+      "items": [
+        {
+          "name": "Full show",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-04Dec26.mp3",
+          "isFullShow": true
+        },
+        {
+          "name": "Bristol Antifascist International Joti Brar, Sami Al-Soos, Ali Alizadeh Jedaal TV, Ranjeet Brar 02Dec26",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/EXCLUSIVE%20Bristol%20Antifascist%20International%20Joti%20Brar,%20Sami%20Al-Soos,%20Ali%20Alizadeh%20Jedaal%20TV,%20Ranjeet%20Brar%2002Dec26.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Cover-Up, Seymore Hersh biopic documentary (2025)",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Cover-Up,%20Seymore%20Hersh%20biopic%20documentary%20(2025).mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Former Cop Exposes MI5 Omagh bombing role",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Former%20Cop%20Exposes%20MI5%20Omagh%20bombing%20role.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Matthew Ehret on John Dee Francis Bacon and the creation of the New Atlantis in North America",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/EXCLUSIVE%20Matthew%20Ehret%20on%20John%20Dee%20Francis%20Bacon%20and%20the%20creation%20of%20the%20New%20Atlantis%20in%20North%20America.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Michael Martins DG of Mass Murder AI killer robot firm Autonomous UK and Sir RIchard Dannett",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Michael%20Martins%20DG%20of%20Mass%20Murder%20AI%20killer%20robot%20firm%20Autonomous%20UK%20and%20Sir%20RIchard%20Dannett.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Russians speak at UN Security Council on Israels so-called Gaza ceasefire",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Russians%20speak%20at%20UN%20Security%20Council%20on%20Israels%20so-called%20Gaza%20ceasefire.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Ukraine Kurt Volker says Russia Is Trying To Spread The Ukrain War To Neighbouring Countries",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Ukraine%20Kurt%20Volker%20says%20Russia%20Is%20Trying%20To%20Spread%20The%20Ukrain%20War%20To%20Neighbouring%20Countries.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "West Bank Churches torched by Israeli settlers Bishop James Curry and Jeremy Bowen",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20West%20Bank%20Churches%20torched%20by%20Israeli%20settlers%20Bishop%20James%20Curry%20and%20Jeremy%20Bowen%20.mp3",
+          "isFullShow": false
+        }
+      ]
+    },
     {
       "date": "Friday 27 November 2026",
       "items": [
