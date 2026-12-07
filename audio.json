@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-06T16:46:41Z",
+  "updated": "2026-12-07T01:41:30Z",
   "weekCount": 26,
-  "itemCount": 250,
+  "itemCount": 251,
   "weeks": [
     {
       "date": "Friday 4 December 2026",
@@ -10,6 +10,11 @@
           "name": "Full show",
           "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-04Dec26.mp3",
           "isFullShow": true
+        },
+        {
+          "name": "Ben Rubin Chinese Marcel Jahnke influence Inside the UK Column 27Nov26",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Ben%20Rubin%20Chinese%20Marcel%20Jahnke%20influence%20Inside%20the%20UK%20Column%2027Nov26.mp3",
+          "isFullShow": false
         },
         {
           "name": "Bristol Antifascist International Joti Brar, Sami Al-Soos, Ali Alizadeh Jedaal TV, Ranjeet Brar 02Dec26",
