@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "recordings": {
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show27Nov26.mp3": {
+      "file": "44535ea623500967fd9bca0e.json",
+      "count": 1
+    },
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-28Aug26.mp3": {
+      "file": "585b3736e8888d16400bd8bf.json",
+      "count": 0
+    },
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-04Dec26.mp3": {
+      "file": "c4f263d5fdda960465bb0e1f.json",
+      "count": 1
+    },
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-07Aug26.mp3": {
+      "file": "eade9a82ba3252e6a1adb0ff.json",
+      "count": 1
+    },
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-20Nov26.mp3": {
+      "file": "f083c32647bd7ec1a3817fbd.json",
+      "count": 1
+    }
+  }
+}

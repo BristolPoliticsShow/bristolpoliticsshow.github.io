@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 27 November 2026",
+  "generatedAt": "2026-12-07T16:30:10.024835+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show27Nov26.mp3",
+    "duration": 14714.932,
+    "sha256": "c8e5e1fe1afb53f7c06070545832b84c23f10d3f39c56b9a9f1535dc4b141190",
+    "bytes": 103004551
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 178.2
+  },
+  "musicSegments": [
+    {
+      "start": 8551.72,
+      "end": 8746.72
+    },
+    {
+      "start": 8770.18,
+      "end": 9387.52
+    },
+    {
+      "start": 9404.52,
+      "end": 9482.36
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 8551.72,
+      "end": 9482.36,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8551.72,
+          "end": 8746.72,
+          "label": "Music 1"
+        },
+        {
+          "start": 8770.18,
+          "end": 9387.52,
+          "label": "Music 2"
+        },
+        {
+          "start": 9404.52,
+          "end": 9482.36,
+          "label": "Music 3"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 8551.72,
+      "end": 9482.36,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8551.72,
+          "end": 8746.72,
+          "label": "Music 1"
+        },
+        {
+          "start": 8770.18,
+          "end": 9387.52,
+          "label": "Music 2"
+        },
+        {
+          "start": 9404.52,
+          "end": 9482.36,
+          "label": "Music 3"
+        }
+      ]
+    }
+  ],
+  "groupedAt": "2026-12-07T17:05:18.028929+00:00"
+}

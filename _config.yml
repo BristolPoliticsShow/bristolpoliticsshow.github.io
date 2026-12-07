@@ -22,4 +22,9 @@ exclude:
   - Gemfile.lock
   - cloudflare-worker/
   - scripts/
+  - tests/
+  - INTERLUDES.md
+  - package.json
+  - package-lock.json
+  - node_modules/
   - vendor/

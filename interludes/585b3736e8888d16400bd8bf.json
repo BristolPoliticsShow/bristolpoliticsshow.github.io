@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 28 August 2026",
+  "generatedAt": "2026-12-07T17:07:23.765560+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-28Aug26.mp3",
+    "duration": 14383.7,
+    "sha256": "7c4feda070eb5ffb3824f5016bf101f55363d3455396dc08ede87ab9fb060b7d",
+    "bytes": 100685922
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 174.4
+  },
+  "musicSegments": [],
+  "detectedInterludes": [],
+  "interludes": [],
+  "groupedAt": "2026-12-07T17:10:54.210554+00:00"
+}

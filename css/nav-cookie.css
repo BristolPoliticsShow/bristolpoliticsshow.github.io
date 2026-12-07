@@ -38,7 +38,11 @@ body {
 
 
 .cookie-accept {
-    /* background-color: #b8faf6d3; Pastel teal */ 
+    -webkit-appearance: none;
+    appearance: none;
+    background-color: #fff;
+    color: #1a1210;
+    font-weight: 600;
     border-width: 1px;
     border-radius: 6px;
     border-color: black;

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 4 December 2026",
+  "generatedAt": "2026-12-07T16:26:39.922295+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-04Dec26.mp3",
+    "duration": 14804.898,
+    "sha256": "837da166a685bfef3e2b4e217247075504edbf01c79740b2ce36f8f5a177be2f",
+    "bytes": 103634311
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 264.0
+  },
+  "musicSegments": [
+    {
+      "start": 11346.3,
+      "end": 11962.98
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 11346.3,
+      "end": 11962.98,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 11346.3,
+          "end": 11962.98,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 11346.3,
+      "end": 11962.98,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 11346.3,
+          "end": 11962.98,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ],
+  "groupedAt": "2026-12-07T17:05:18.030260+00:00"
+}
