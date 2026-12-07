@@ -99,6 +99,9 @@ order: 4
           actions.appendChild(window.bpsPlayButton(it.url, label));
           actions.appendChild(window.bpsDownloadLink(it.url, dlName));
           item.appendChild(actions);
+          if (it.isFullShow && window.bpsInterludeLink) {
+            window.bpsInterludeLink(it.url, label, actions);
+          }
 
           det.appendChild(item);
         });

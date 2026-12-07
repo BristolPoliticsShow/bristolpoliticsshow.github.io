@@ -1,0 +1,162 @@
+name: Interlude markers
+
+on:
+  # Process at most one missing show per day, newest first. This also gradually
+  # fills the existing archive without repeatedly downloading analysed shows.
+  schedule:
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+    inputs:
+      max_shows:
+        description: "Maximum recordings to analyse"
+        type: choice
+        options: ["1", "2", "3"]
+        default: "1"
+      recording_url:
+        description: "Optional full-show URL from audio.json"
+        type: string
+        default: ""
+      force:
+        description: "Reanalyse selected recordings (for replaced audio or detector tuning)"
+        type: boolean
+        default: false
+  pull_request:
+    paths:
+      - '.github/workflows/interludes.yml'
+      - 'scripts/interludes/**'
+      - 'assets/js/interludes.js'
+      - '_includes/player.html'
+      - '_layouts/default.html'
+      - 'package*.json'
+      - 'episodes.html'
+      - 'interludes/**'
+      - 'tests/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: interludes-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install browser test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check grouping, corrections and marker validation
+        run: |
+          python -m unittest discover -s scripts/interludes -p 'test_*.py'
+          npm test
+          python scripts/interludes/analyse.py --index-only
+          git diff --exit-code -- interludes
+      - name: Check CPU inference on the hosted Linux runner
+        if: github.event_name == 'pull_request'
+        env:
+          CUDA_VISIBLE_DEVICES: "-1"
+          TF_CPP_MIN_LOG_LEVEL: "2"
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -r scripts/interludes/requirements.txt
+          pip install --no-deps inaSpeechSegmenter==0.8.0
+          python scripts/interludes/smoke_test.py
+
+  analyse:
+    if: github.event_name != 'pull_request'
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pages: write
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      TF_CPP_MIN_LOG_LEVEL: "2"
+      OMP_NUM_THREADS: "2"
+      TF_NUM_INTRAOP_THREADS: "2"
+      TF_NUM_INTEROP_THREADS: "2"
+      MAX_SHOWS: ${{ inputs.max_shows || '1' }}
+      RECORDING_URL: ${{ inputs.recording_url }}
+      FORCE: ${{ inputs.force }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Plan pending recordings
+        id: plan
+        shell: bash
+        run: |
+          args=(--limit "$MAX_SHOWS")
+          if [ -n "$RECORDING_URL" ]; then args+=(--url "$RECORDING_URL"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python scripts/interludes/analyse.py --plan "${args[@]}" > "$RUNNER_TEMP/interlude-plan.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          pending = json.loads((Path(os.environ['RUNNER_TEMP']) / 'interlude-plan.json').read_text())
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'pending={len(pending)}\n')
+          print(json.dumps(pending, indent=2))
+          PY
+      - name: Install CPU detector
+        if: steps.plan.outputs.pending != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          pip install -r scripts/interludes/requirements.txt
+          pip install --no-deps inaSpeechSegmenter==0.8.0
+      - name: Analyse recordings and apply reviewed corrections
+        shell: bash
+        run: |
+          args=(--limit "$MAX_SHOWS")
+          if [ -n "$RECORDING_URL" ]; then args+=(--url "$RECORDING_URL"); fi
+          if [ "$FORCE" = "true" ]; then args+=(--force); fi
+          python scripts/interludes/analyse.py "${args[@]}"
+      - name: Save marker files on the website branch
+        if: github.ref == 'refs/heads/main'
+        id: publish
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add interludes
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update interlude markers"
+            # The content updater may have committed while inference ran.
+            git pull --rebase origin main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Rebuild GitHub Pages after marker update
+        # GITHUB_TOKEN pushes do not automatically trigger legacy Pages builds.
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Summarise available interludes
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          index = json.loads(Path('interludes/index.json').read_text())
+          records = index['recordings']
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write(f"Analysed recordings: {len(records)}\n\n")
+              out.write(f"Recordings with interlude candidates: {sum(bool(v['count']) for v in records.values())}\n")
+          PY

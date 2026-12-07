@@ -1,0 +1,12 @@
+# CPU-only dependencies for INA 0.8.0. Install INA separately with --no-deps:
+# its optional GPU dependencies are unnecessary and unavailable on macOS.
+tensorflow==2.18.1
+keras==3.16.0
+numpy==1.26.4
+pyannote.core==5.0.0
+scikit-image==0.26.0
+pandas==3.0.6
+soundfile==0.14.0
+matplotlib==3.11.2
+Pyro4==4.82
+pytextgrid==0.1.4

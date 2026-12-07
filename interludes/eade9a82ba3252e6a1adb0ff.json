@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 7 August 2026",
+  "generatedAt": "2026-12-07T17:10:28.631846+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-07Aug26.mp3",
+    "duration": 14432.496,
+    "sha256": "b7e24e09c05274ca9f7c80bc5eae7d1895aae70031c7427ab4d9786a3db6b0c7",
+    "bytes": 101027499
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 180.3
+  },
+  "musicSegments": [
+    {
+      "start": 6984.9,
+      "end": 7339.92
+    },
+    {
+      "start": 7353.26,
+      "end": 7970.64
+    },
+    {
+      "start": 12801.78,
+      "end": 12848.66
+    },
+    {
+      "start": 12869.96,
+      "end": 12940.98
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 6984.9,
+      "end": 7970.64,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 6984.9,
+          "end": 7339.92,
+          "label": "Music 1"
+        },
+        {
+          "start": 7353.26,
+          "end": 7970.64,
+          "label": "Music 2"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 6984.9,
+      "end": 7970.64,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 6984.9,
+          "end": 7339.92,
+          "label": "Music 1"
+        },
+        {
+          "start": 7353.26,
+          "end": 7970.64,
+          "label": "Music 2"
+        }
+      ]
+    }
+  ]
+}
