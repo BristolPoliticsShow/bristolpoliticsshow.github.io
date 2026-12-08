@@ -43,8 +43,10 @@ labels automatic results as estimates; reviewed corrections can adjust them.
 ## Review actual results
 
 On Past Shows, analysed recordings have an **Interlude · time** button. Playing
-one also reveals **Jump to interlude** and expandable **Music passages** in the
-shared player. **Return to time** remembers the position before the first jump in
+one makes a muted **Interlude** button available beside Share in the shared player
+header. It opens the interlude and expandable **Music passages** controls above
+the playback controls; the panel stays closed until requested. Press Interlude
+again or Escape from inside the panel to close it. **Return to time** remembers the position before the first jump in
 that recording; changing or closing the recording clears it. Playback stays
 paused if an already loaded recording was paused. Browser playback policies may
 require another press of Play when opening a different recording.
