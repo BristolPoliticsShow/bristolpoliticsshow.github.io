@@ -52,7 +52,8 @@ test('jump preserves pause state and the first return position across music jump
   const s = setup();
   try {
     await s.play(); s.metadata(); s.audio.pause(); s.audio.currentTime = 240;
-    s.button('Jump to interlude').click();
+    s.d.getElementById('bps-interlude-toggle').click();
+    s.button('Interlude').click();
     assert.equal(s.audio.currentTime, 1000);
     assert.equal(s.audio.paused, true);
     assert.ok(s.button('Return to 4:00'));
@@ -129,5 +130,70 @@ test('an analysed show with no interlude displays that result without a jump con
     assert.equal(s.audio.paused, false);
     assert.match(s.d.getElementById('bps-interludes').textContent, /No interlude detected/);
     assert.equal(s.button('Jump'), undefined);
+  } finally { s.close(); }
+});
+
+test('Interlude opens a quiet panel without seeking or changing playback', async () => {
+  const s = setup();
+  try {
+    const toggle = s.d.getElementById('bps-interlude-toggle');
+    const panel = s.d.getElementById('bps-interludes');
+    assert.equal(toggle.hidden, true);
+    await s.play(); s.metadata(); s.audio.pause(); s.audio.currentTime = 240;
+    assert.equal(toggle.hidden, false);
+    assert.equal(panel.hidden, true);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    toggle.click();
+    assert.equal(panel.hidden, false);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(s.audio.currentTime, 240);
+    assert.equal(s.audio.paused, true);
+    s.metadata();
+    assert.equal(panel.hidden, false);
+    toggle.click();
+    assert.equal(panel.hidden, true);
+    s.metadata();
+    assert.equal(panel.hidden, true);
+  } finally { s.close(); }
+});
+
+test('keyboard focus survives jumps and Escape closes the panel', async () => {
+  const s = setup();
+  try {
+    await s.play(); s.metadata(); s.audio.currentTime = 240;
+    const toggle = s.d.getElementById('bps-interlude-toggle');
+    const panel = s.d.getElementById('bps-interludes');
+    toggle.click();
+    s.button('Interlude').focus(); s.button('Interlude').click();
+    assert.equal(s.d.activeElement, s.button('Interlude'));
+    s.button('Return to').focus(); s.button('Return to').click();
+    assert.equal(s.d.activeElement, toggle);
+    s.button('Interlude').focus();
+    s.d.activeElement.dispatchEvent(new s.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    assert.equal(panel.hidden, true);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+    assert.equal(s.d.activeElement, toggle);
+    assert.equal(s.audio.currentTime, 240);
+  } finally { s.close(); }
+});
+
+test('changing or closing a recording clears the open panel', async () => {
+  const s = setup();
+  try {
+    await s.play(); s.metadata();
+    const toggle = s.d.getElementById('bps-interlude-toggle');
+    const panel = s.d.getElementById('bps-interludes');
+    toggle.click();
+    await s.play(other); s.metadata(6000);
+    assert.equal(toggle.hidden, true);
+    assert.equal(panel.hidden, true);
+    await s.play(); s.metadata();
+    assert.equal(toggle.hidden, false);
+    assert.equal(panel.hidden, true);
+    toggle.click();
+    s.d.getElementById('bps-close').click();
+    assert.equal(toggle.hidden, true);
+    assert.equal(panel.hidden, true);
+    assert.equal(toggle.getAttribute('aria-expanded'), 'false');
   } finally { s.close(); }
 });

@@ -49,15 +49,29 @@
   function mount(win, doc) {
     var audio = doc.getElementById('bps-audio');
     var host = doc.getElementById('bps-interludes');
-    if (!audio || !host) return;
+    var toggle = doc.getElementById('bps-interlude-toggle');
+    if (!audio || !host || !toggle) return;
     var indexPromise = null, records = new Map();
     var currentUrl = null, currentRecord = null, returnPoint = null, pending = null;
-    var sourceRevision = 0;
+    var sourceRevision = 0, panelOpen = false;
 
     function resize() { win.dispatchEvent(new Event('bps-playerresize')); }
-    function button(label, handler) {
+    function setExpanded(open) {
+      panelOpen = Boolean(open && currentRecord);
+      toggle.setAttribute('aria-expanded', String(panelOpen));
+      host.hidden = !panelOpen;
+      resize();
+    }
+    toggle.addEventListener('click', function () { setExpanded(!panelOpen); });
+    host.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        event.preventDefault(); setExpanded(false); toggle.focus();
+      }
+    });
+    function button(label, handler, action) {
       var el = doc.createElement('button');
       el.type = 'button'; el.className = 'bps-interlude-button'; el.textContent = label;
+      if (action) el.dataset.interludeAction = action;
       el.addEventListener('click', handler);
       return el;
     }
@@ -114,11 +128,13 @@
       render();
     }
     function render() {
+      var focusedAction = host.contains(doc.activeElement) && doc.activeElement.dataset.interludeAction;
       var oldDetails = host.querySelector('details');
       var musicOpen = oldDetails && oldDetails.open;
       host.replaceChildren();
-      if (!currentRecord) { host.hidden = true; resize(); return; }
-      host.hidden = false;
+      toggle.hidden = !currentRecord;
+      setExpanded(panelOpen);
+      if (!currentRecord) return;
       var loaded = audio.readyState >= 1;
       if (loaded && !durationMatches(currentRecord, audio.duration)) {
         var mismatch = doc.createElement('p'); mismatch.className = 'bps-interlude-note';
@@ -134,13 +150,13 @@
       var title = doc.getElementById('bps-title').textContent;
       var row = doc.createElement('div'); row.className = 'bps-interlude-actions';
       record.interludes.forEach(function (entry, i) {
-        var label = 'Jump to interlude' + (record.interludes.length > 1 ? ' ' + (i + 1) : '') + ' · ' + format(entry.start);
-        var go = button(label, function () { jump(record, title, entry.start); });
+        var label = 'Interlude' + (record.interludes.length > 1 ? ' ' + (i + 1) : '') + ' · ' + format(entry.start);
+        var go = button(label, function () { jump(record, title, entry.start); }, 'interlude-' + i);
         go.disabled = !loaded;
         row.appendChild(go);
       });
       if (returnPoint && returnPoint.url === currentUrl) {
-        var back = button('Return to ' + format(returnPoint.time), function () { jump(record, title, returnPoint.time, true); });
+        var back = button('Return to ' + format(returnPoint.time), function () { jump(record, title, returnPoint.time, true); }, 'return');
         back.classList.add('bps-interlude-return'); row.appendChild(back);
       }
       host.appendChild(row);
@@ -151,7 +167,7 @@
         details.appendChild(summary);
         var parts = doc.createElement('div'); parts.className = 'bps-interlude-actions';
         music.forEach(function (part, i) {
-          var go = button('Music ' + (i + 1) + ' · ' + format(part.start), function () { jump(record, title, part.start); });
+          var go = button('Music ' + (i + 1) + ' · ' + format(part.start), function () { jump(record, title, part.start); }, 'music-' + i);
           go.disabled = !loaded; parts.appendChild(go);
         });
         details.appendChild(parts); details.addEventListener('toggle', resize); host.appendChild(details);
@@ -160,12 +176,19 @@
       note.textContent = record.interludes.every(function (s) { return s.reviewed === true; })
         ? 'Interlude markers checked by a listener.'
         : 'Automatically detected. Passages may include speech; the start and end may need adjustment.';
-      host.appendChild(note); resize();
+      host.appendChild(note);
+      if (focusedAction) {
+        var replacement = Array.from(host.querySelectorAll('button')).find(function (el) {
+          return el.dataset.interludeAction === focusedAction;
+        });
+        (replacement || toggle).focus();
+      }
+      resize();
     }
     function sourceChanged() {
       var url = actualUrl();
       if (url === currentUrl) return;
-      currentUrl = url; currentRecord = null; returnPoint = null;
+      currentUrl = url; currentRecord = null; returnPoint = null; panelOpen = false;
       if (pending && pending.url !== url) pending = null;
       var revision = ++sourceRevision;
       render();
