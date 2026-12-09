@@ -48,7 +48,7 @@ function setup(options = {}) {
   };
 }
 
-test('jump preserves pause state and the first return position across music jumps', async () => {
+test('jump preserves pause state and the first return position across repeated jumps', async () => {
   const s = setup();
   try {
     await s.play(); s.metadata(); s.audio.pause(); s.audio.currentTime = 240;
@@ -57,10 +57,10 @@ test('jump preserves pause state and the first return position across music jump
     assert.equal(s.audio.currentTime, 1000);
     assert.equal(s.audio.paused, true);
     assert.ok(s.button('Return to 4:00'));
-    s.d.querySelector('#bps-interludes details').open = true;
-    s.button('Music 2').click();
-    assert.equal(s.d.querySelector('#bps-interludes details').open, true);
-    assert.equal(s.audio.currentTime, 1200);
+    s.audio.currentTime = 1100;
+    s.button('Interlude').click();
+    assert.equal(s.audio.currentTime, 1000);
+    assert.equal(s.audio.paused, true);
     assert.ok(s.button('Return to 4:00'));
     s.button('Return to').click();
     assert.equal(s.audio.currentTime, 240);
@@ -146,6 +146,9 @@ test('Interlude opens a quiet panel without seeking or changing playback', async
     toggle.click();
     assert.equal(panel.hidden, false);
     assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+    assert.equal(panel.querySelector('details'), null);
+    assert.equal(panel.querySelector('p'), null);
+    assert.equal(panel.querySelectorAll('button').length, 1);
     assert.equal(s.audio.currentTime, 240);
     assert.equal(s.audio.paused, true);
     s.metadata();
