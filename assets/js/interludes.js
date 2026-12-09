@@ -129,8 +129,6 @@
     }
     function render() {
       var focusedAction = host.contains(doc.activeElement) && doc.activeElement.dataset.interludeAction;
-      var oldDetails = host.querySelector('details');
-      var musicOpen = oldDetails && oldDetails.open;
       host.replaceChildren();
       toggle.hidden = !currentRecord;
       setExpanded(panelOpen);
@@ -160,23 +158,6 @@
         back.classList.add('bps-interlude-return'); row.appendChild(back);
       }
       host.appendChild(row);
-      var music = record.interludes.flatMap(function (entry) { return entry.music; });
-      if (music.length) {
-        var details = doc.createElement('details'); details.className = 'bps-interlude-music'; details.open = Boolean(musicOpen);
-        var summary = doc.createElement('summary'); summary.textContent = 'Music passages (' + music.length + ')';
-        details.appendChild(summary);
-        var parts = doc.createElement('div'); parts.className = 'bps-interlude-actions';
-        music.forEach(function (part, i) {
-          var go = button('Music ' + (i + 1) + ' · ' + format(part.start), function () { jump(record, title, part.start); }, 'music-' + i);
-          go.disabled = !loaded; parts.appendChild(go);
-        });
-        details.appendChild(parts); details.addEventListener('toggle', resize); host.appendChild(details);
-      }
-      var note = doc.createElement('p'); note.className = 'bps-interlude-note';
-      note.textContent = record.interludes.every(function (s) { return s.reviewed === true; })
-        ? 'Interlude markers checked by a listener.'
-        : 'Automatically detected. Passages may include speech; the start and end may need adjustment.';
-      host.appendChild(note);
       if (focusedAction) {
         var replacement = Array.from(host.querySelectorAll('button')).find(function (el) {
           return el.dataset.interludeAction === focusedAction;

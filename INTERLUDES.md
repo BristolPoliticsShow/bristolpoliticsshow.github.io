@@ -1,6 +1,6 @@
 # Interlude markers
 
-The website can jump to an interlude, individual music passages, and the listener's
+The website can jump to an interlude and the listener's
 previous position. The mobile app is unchanged. Markers are data files shared by
 any future mobile implementation; no model is downloaded to the browser or phone.
 
@@ -37,14 +37,14 @@ spoken introduction is not automatically recognised or included. Spoken readings
 between music passages can remain inside the interlude. Mixed church recordings
 may also be classified as music even while someone is speaking, so passage markers
 are approximate. Changes of speaker or room acoustics are not used to infer boundaries,
-because the programme already contains many interview recordings. The player
-labels automatic results as estimates; reviewed corrections can adjust them.
+because the programme already contains many interview recordings. Automatic results
+remain estimates; reviewed corrections can adjust them.
 
 ## Review actual results
 
 On Past Shows, analysed recordings have an **Interlude · time** button. Playing
 one makes a muted **Interlude** button available beside Share in the shared player
-header. It opens the interlude and expandable **Music passages** controls above
+header. It opens the interlude jump and return controls above
 the playback controls; the panel stays closed until requested. Press Interlude
 again or Escape from inside the panel to close it. **Return to time** remembers the position before the first jump in
 that recording; changing or closing the recording clears it. Playback stays
