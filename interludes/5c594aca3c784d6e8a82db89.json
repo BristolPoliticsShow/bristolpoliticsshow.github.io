@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 11 December 2026",
+  "generatedAt": "2026-12-12T01:52:10.987608+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-11Dec26.mp3",
+    "duration": 14631.837,
+    "sha256": "08888c96ce66b882a350b9d4d86c67b7e458d10e4b3382d4512bd624c6818892",
+    "bytes": 102422882,
+    "etag": "\"6b1c818c-61ad962\"",
+    "lastModified": "Fri, 11 Dec 2026 23:04:44 GMT"
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 147.9
+  },
+  "musicSegments": [
+    {
+      "start": 7674.88,
+      "end": 8728.72
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 7674.88,
+      "end": 8728.72,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 7674.88,
+          "end": 8728.72,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 7674.88,
+      "end": 8728.72,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 7674.88,
+          "end": 8728.72,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ]
+}
