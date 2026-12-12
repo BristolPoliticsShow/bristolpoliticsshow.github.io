@@ -1,8 +1,28 @@
 {
-  "updated": "2026-12-07T01:41:30Z",
-  "weekCount": 26,
-  "itemCount": 251,
+  "updated": "2026-12-12T01:05:16Z",
+  "weekCount": 27,
+  "itemCount": 254,
   "weeks": [
+    {
+      "date": "Friday 11 December 2026",
+      "items": [
+        {
+          "name": "Full show",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-11Dec26.mp3",
+          "isFullShow": true
+        },
+        {
+          "name": "David Livingstone on Israels collapse audio1397364338",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/EXCLUSIVE%20David%20Livingstone%20on%20Israels%20collapse%20audio1397364338.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Stephen Neale Wild Camping 3rd edition Exploring and Sleeping in the Wilds of Britain and Ireland 2026",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/EXCLUSIVE%20Stephen%20Neale%20Wild%20Camping%203rd%20edition%20Exploring%20and%20Sleeping%20in%20the%20Wilds%20of%20Britain%20and%20Ireland%202026.mp3",
+          "isFullShow": false
+        }
+      ]
+    },
     {
       "date": "Friday 4 December 2026",
       "items": [
