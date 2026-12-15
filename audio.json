@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12T23:38:56Z",
+  "updated": "2026-12-15T04:24:45Z",
   "weekCount": 26,
-  "itemCount": 246,
+  "itemCount": 247,
   "weeks": [
     {
       "date": "Friday 11 December 2026",
@@ -29,6 +29,11 @@
         {
           "name": "Russian president Vladimir Putin full annual press conference 2026",
           "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Russian%20president%20Vladimir%20Putin%20full%20annual%20press%20conference%202026.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Sergei Lavrov Russian FM on Ukraine War NATO Expansion Trump Nuclear Risks at Doha Forum",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/COMPLETE%20Sergei%20Lavrov%20Russian%20FM%20on%20Ukraine%20War%20NATO%20Expansion%20Trump%20Nuclear%20Risks%20at%20Doha%20Forum.mp3",
           "isFullShow": false
         },
         {
