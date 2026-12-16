@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 25 September 2026",
+  "generatedAt": "2026-12-16T04:00:04.028838+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-25Sep26.mp3",
+    "duration": 15452.473,
+    "sha256": "cab89482db5b12aa32b2cbc320e20b8d67d33402911843c4a4a1d95d0c733f69",
+    "bytes": 108167339,
+    "etag": "\"6ab6f22c-67280ab\"",
+    "lastModified": "Fri, 25 Sep 2026 22:14:04 GMT"
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 375.7
+  },
+  "musicSegments": [
+    {
+      "start": 6448.64,
+      "end": 7420.24
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 6448.64,
+      "end": 7420.24,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 6448.64,
+          "end": 7420.24,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 6448.64,
+      "end": 7420.24,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 6448.64,
+          "end": 7420.24,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ]
+}
