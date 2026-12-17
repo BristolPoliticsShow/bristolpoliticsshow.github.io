@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 18 September 2026",
+  "generatedAt": "2026-12-17T15:25:40.774146+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-18Sep26.mp3",
+    "duration": 14691.631,
+    "sha256": "6f39ec1c9bf254132775e1a297708dd5497b1add2ccf35cb61020c5a9b478c3b",
+    "bytes": 102841442,
+    "etag": "\"6aadb5bb-6213c62\"",
+    "lastModified": "Fri, 18 Sep 2026 22:05:47 GMT"
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 341.0
+  },
+  "musicSegments": [
+    {
+      "start": 8874.16,
+      "end": 8931.52
+    },
+    {
+      "start": 8946.12,
+      "end": 9138.46
+    },
+    {
+      "start": 9288.9,
+      "end": 10117.4
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 8874.16,
+      "end": 10117.4,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8874.16,
+          "end": 8931.52,
+          "label": "Music 1"
+        },
+        {
+          "start": 8946.12,
+          "end": 9138.46,
+          "label": "Music 2"
+        },
+        {
+          "start": 9288.9,
+          "end": 10117.4,
+          "label": "Music 3"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 8874.16,
+      "end": 10117.4,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8874.16,
+          "end": 8931.52,
+          "label": "Music 1"
+        },
+        {
+          "start": 8946.12,
+          "end": 9138.46,
+          "label": "Music 2"
+        },
+        {
+          "start": 9288.9,
+          "end": 10117.4,
+          "label": "Music 3"
+        }
+      ]
+    }
+  ]
+}
