@@ -1,8 +1,18 @@
 {
-  "updated": "2026-12-15T04:24:45Z",
-  "weekCount": 26,
-  "itemCount": 247,
+  "updated": "2026-12-18T23:18:32Z",
+  "weekCount": 27,
+  "itemCount": 248,
   "weeks": [
+    {
+      "date": "Friday 18 December 2026",
+      "items": [
+        {
+          "name": "Full show",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-18Dec26.mp3",
+          "isFullShow": true
+        }
+      ]
+    },
     {
       "date": "Friday 11 December 2026",
       "items": [
