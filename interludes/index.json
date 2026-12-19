@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
   "recordings": {
+    "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-04Sep26.mp3": {
+      "file": "2bc3bf0fd65fe32c90689878.json",
+      "count": 1
+    },
     "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-25Sep26.mp3": {
       "file": "2fd3b4217e79bc9c3a6f1f5a.json",
       "count": 1
