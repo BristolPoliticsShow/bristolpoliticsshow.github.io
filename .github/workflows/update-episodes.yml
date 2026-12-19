@@ -2,10 +2,14 @@ name: Update Content
 
 on:
   schedule:
-    # Check three times daily so the web archive stays reasonably close to
+    # Check at least three times daily so the web archive stays reasonably close to
     # the app without polling needlessly. Run manually for an immediate refresh.
     # The job only commits when the generated content has changed.
     - cron: "0 8,14,20 * * *"
+    # The new show is usually uploaded late on Friday evening, and GitHub often
+    # starts scheduled jobs hours late, so look hourly until Saturday lunchtime.
+    - cron: "23 21-23 * * 5"
+    - cron: "23 0-12 * * 6"
   workflow_dispatch: {}
 
 permissions:

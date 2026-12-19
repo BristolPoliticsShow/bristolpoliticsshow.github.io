@@ -1,10 +1,16 @@
 name: Interlude markers
 
 on:
-  # Process at most one missing show per day, newest first. This also gradually
+  # Process at most one missing show per run, newest first. This also gradually
   # fills the existing archive without repeatedly downloading analysed shows.
   schedule:
     - cron: "30 8 * * *"
+  # Also run straight after the content updater, so a new show is analysed as
+  # soon as it is listed. With nothing pending, this finishes in about a minute.
+  workflow_run:
+    workflows: ["Update Content"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       max_shows:
@@ -41,6 +47,7 @@ concurrency:
 
 jobs:
   checks:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
