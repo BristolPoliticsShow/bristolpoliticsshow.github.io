@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-19T22:43:54Z",
+  "updated": "2026-12-20T14:01:16Z",
   "weekCount": 26,
-  "itemCount": 251,
+  "itemCount": 252,
   "weeks": [
     {
       "date": "Friday 18 December 2026",
@@ -69,6 +69,11 @@
         {
           "name": "PROPHECY The Final Alliance Jesus Islam and the End of the West Imran Hossein",
           "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/PROPHECY%20The%20Final%20Alliance%20Jesus%20Islam%20and%20the%20End%20of%20the%20West%20Imran%20Hossein.mp3",
+          "isFullShow": false
+        },
+        {
+          "name": "Ron Burrows RAF former Chief Test Pilot Boscomber Down",
+          "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/EXCLUSIVE%20Ron%20Burrows%20RAF%20former%20Chief%20Test%20Pilot%20Boscomber%20Down.mp3",
           "isFullShow": false
         },
         {
