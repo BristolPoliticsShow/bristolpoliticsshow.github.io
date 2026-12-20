@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "title": "Friday 17 July 2026",
+  "generatedAt": "2026-12-20T14:51:41.039538+00:00",
+  "source": {
+    "url": "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-17Jul26.mp3",
+    "duration": 14458.07,
+    "sha256": "8fee16412c9406b1261d842ff062ef2286ed087494a30fca710b54db39acffbc",
+    "bytes": 101206516,
+    "etag": "\"6a5aa7d2-60849f4\"",
+    "lastModified": "Fri, 17 Jul 2026 22:08:18 GMT"
+  },
+  "detector": {
+    "name": "inaSpeechSegmenter",
+    "version": "ina-smn-0.8.0-grouping-2",
+    "analysisSeconds": 332.6
+  },
+  "musicSegments": [
+    {
+      "start": 8211.3,
+      "end": 8920.16
+    }
+  ],
+  "detectedInterludes": [
+    {
+      "start": 8211.3,
+      "end": 8920.16,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8211.3,
+          "end": 8920.16,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ],
+  "interludes": [
+    {
+      "start": 8211.3,
+      "end": 8920.16,
+      "startBasis": "first-music",
+      "reviewed": false,
+      "music": [
+        {
+          "start": 8211.3,
+          "end": 8920.16,
+          "label": "Music 1"
+        }
+      ]
+    }
+  ]
+}
