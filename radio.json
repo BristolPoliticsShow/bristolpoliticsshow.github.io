@@ -1,0 +1,12 @@
+{
+  "shows": [
+    {
+      "enabled": true,
+      "name": "The Richie Allen Show",
+      "days": [1, 2, 3, 4],
+      "from": "17:00",
+      "until": "20:00",
+      "match": {"title": "^therichieallenshow\\?"}
+    }
+  ]
+}
