@@ -6,13 +6,13 @@ body {
    margin: 10px auto 60px;
    max-width: 760px;
    padding: 0 1rem;
-   color: rgba(255, 255, 255, 0.88);
+   color: rgba(255,255,255,0.68);
    font-size: 1.05rem;
    line-height: 1.6;
   }
-  article h1, article h2, article h3 { color: #ffffff; }
+  article h1, article h2, article h3 { color: rgba(255,255,255,0.8); }
   article a { color: #dcb458; }
-  article strong { color: #ffffff; }
+  article strong { color: rgba(255,255,255,0.8); }
 
 
     .navbar {
