@@ -1,14 +1,199 @@
 ---
-layout: home
+layout: default
 title: Home
 permalink: /
 order: 1
 ---
 
-<!DOCTYPE html>
+<main class="hm-page">
+  <div class="hm-wrap">
+    <section class="hm-intro">
+      <h1>The Bristol Politics Show App</h1>
+      <p>Welcome to the official mobile app for the Bristol Politics Show, hosted by Tony Gosling with guest Martin Summers. A Bristol take on world and local politics, tune in every Friday at 5pm UK time for three hours of old school current affairs radio.</p>
+    </section>
 
-<body>
-  <iframe src="https://gamma.app/embed/a5pa39mvwzq22ia" style="width: 100%; height: 100%;" allow="fullscreen" title="Not The BCfm Politics Show Mobile App"></iframe>
-</body>
-</html>
+    <section aria-labelledby="hm-get">
+      <h2 id="hm-get">Get the App</h2>
+      <div class="hm-buttons">
+        <a class="hm-button" href="https://apps.apple.com/us/app/the-bristol-politics-show/id1641301305">Apple</a>
+        <a class="hm-button" href="https://github.com/BristolPoliticsShow/app/releases/latest">Android</a>
+      </div>
+      <p class="hm-version">Android version 3.3.9 and iOS version 3.3.8 (with iOS 27 fix)</p>
+    </section>
 
+    <div class="hm-strip" tabindex="0" role="region" aria-label="Pictures of the app, scroll sideways to see more">
+      <img src="/assets/images/home/app-screens.webp" width="1672" height="438" alt="Screens from the app: stories, downloads and player, Car mode, live radio and thisweek.org.uk">
+    </div>
+
+    <section aria-labelledby="hm-new">
+      <h2 id="hm-new">What's new?</h2>
+      <p class="hm-date">Update: 18 December 2026</p>
+      <ul>
+        <li>Keep scrolling and switch tabs while an episode downloads (coming to iOS 3.3.9).</li>
+        <li>If a download fails, the app now tells you why: not enough space, a connection problem, or a folder it can't save to (coming to iOS 3.3.9).</li>
+        <li>A reminder just before the live show every Friday, and a quiet weekend alert when the new show is ready to download. Turn either one off under Notifications in the menu.</li>
+        <li>“Skip to the break” in the Car mode menu, on downloaded shows where it's available.</li>
+        <li>Tidier Car mode, with a steadier time display.</li>
+        <li>Fixed downloaded episodes not playing on Android 9 and older.</li>
+        <li>Fixed blank screens and unresponsive buttons after coming back to the app.</li>
+      </ul>
+    </section>
+
+    <div class="hm-phone">
+      <img src="/assets/images/home/app-home.webp" width="600" height="1301" loading="lazy" alt="The app's Home screen">
+    </div>
+
+    <section class="hm-features">
+      <div>
+        <h3>Stay up to date</h3>
+        <p>With the integrated RSS feed from thisweek.org.uk, you won't miss any news or updates. Keeping pace with your favourite radio program has never been easier.</p>
+      </div>
+      <div>
+        <h3>On-demand access</h3>
+        <p>Listen live on Friday evenings or hop over to the Downloads screen and download and play the latest interviews and clips on the integrated player!</p>
+      </div>
+      <div>
+        <h3>Secure &amp; private</h3>
+        <p>You might be surprised at just how rigorous both Apple and Google are when it comes to making sure that NO malware exists on the apps on their stores.</p>
+        <p>Policies: <a href="https://developer.apple.com/app-store/review/guidelines/">Apple</a>, <a href="https://play.google.com/about/developer-content-policy/">Google</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="hm-faq">
+      <h2 id="hm-faq">FAQs</h2>
+
+      <details>
+        <summary>Help! I can't pick a download folder.</summary>
+        <div class="hm-answer">
+          <p>The following applies to Samsung but may also work on other brands.</p>
+          <h3>How to Grant Storage Permissions on Samsung Devices</h3>
+          <p>If you're experiencing issues downloading files to your Samsung device, you may need to manually grant storage permissions. Follow these steps:</p>
+          <h4>Method 1: Through App Settings</h4>
+          <ol>
+            <li>Open your device <strong>Settings</strong></li>
+            <li>Scroll down and tap on <strong>Apps</strong> or <strong>Applications</strong></li>
+            <li>Find and tap on <strong>The Bristol Politics Show</strong> in your app list</li>
+            <li>Tap on <strong>Permissions</strong></li>
+            <li>Tap on <strong>Storage</strong> or <strong>Files and media</strong></li>
+            <li>Select <strong>Allow</strong> or <strong>Allow all the time</strong></li>
+            <li>Restart the app and try downloading again</li>
+          </ol>
+          <h4>Method 2: When Using the App</h4>
+          <p>If you see a permission request pop-up while using the app:</p>
+          <ol>
+            <li>Tap <strong>Allow</strong> when prompted about storage access</li>
+            <li>If you accidentally denied it, follow Method 1 to enable it manually</li>
+          </ol>
+          <h4>For Samsung Devices with One UI</h4>
+          <p>Samsung devices may have additional security features that affect downloads:</p>
+          <ol>
+            <li>Go to <strong>Settings</strong></li>
+            <li>Scroll down to <strong>Biometrics and security</strong></li>
+            <li>Tap on <strong>Other security settings</strong></li>
+            <li>Ensure <strong>Install unknown apps</strong> allows our app</li>
+            <li>Also check that <strong>Storage permissions</strong> are enabled</li>
+          </ol>
+          <h4>Troubleshooting Tips</h4>
+          <ul>
+            <li>If downloads still fail, try creating a folder named "TheBristolPoliticsShow" in your Downloads folder</li>
+            <li>Make sure your device has enough storage space</li>
+            <li>Some Samsung security features may restrict apps from writing to certain folders</li>
+            <li>Try downloading to internal storage rather than SD card</li>
+          </ul>
+          <h4>Still Having Issues?</h4>
+          <p>If you continue experiencing problems after following these steps, please contact me at <a href="mailto:{{ site.email }}">{{ site.email }}</a> with:</p>
+          <ul>
+            <li>Your device model</li>
+            <li>Android version</li>
+            <li>A screenshot of your permission settings</li>
+            <li>Error messages you're seeing</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>What's this “File might be harmful” warning I see when installing the app?</summary>
+        <div class="hm-answer">
+          <p>Standard Google/Android warning about files not downloaded from the Play Store.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The download links in the app aren't appearing — all I see is the spinning indicator and some text saying to be patient …</summary>
+        <div class="hm-answer">
+          <p>Sorry, the issue sometimes happens on first launch and when there is a lot of traffic and the server is busy, or it might just be a weak connection. Whatever, if you try later it will probably be fine.</p>
+          <p>After the initial download, the links are cached, so upon future launches you won't have that problem.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I know if the downloads are the latest ones?</summary>
+        <div class="hm-answer">
+          <p>Check the date of the first download in the list, the full show, in the title, and that will tell you if the downloads are up to date. If the date is Friday just gone, you're all set.</p>
+          <p>You can 'pull to refresh'. Drag your finger down from the top of the Downloads screen and you'll see the refresh indicator. It'll start spinning, and if there are new files on the server, they'll appear in the list after a while.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I get “App not installed” on Android.</summary>
+        <div class="hm-answer">
+          <p>Your phone may be low on space. Free up about 1 GB and try again. Don't uninstall the app first.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="hm-review" aria-labelledby="hm-enjoy">
+      <h2 id="hm-enjoy">Enjoying the show?</h2>
+      <p>A quick review helps other people find us.</p>
+      <a class="hm-button" href="https://apps.apple.com/app/not-the-bcfm-politics-show-app/1641301305?action=write-review">Leave a review on the App Store</a>
+      <p class="hm-small">Just want to rate? Tap the button on your iOS device and choose a star rating. A full review is optional.</p>
+    </section>
+  </div>
+</main>
+
+<style>
+.hm-page { background: #030102; color: rgba(255,255,255,0.88); padding: 2.5rem 1.25rem 7rem; font-size: 1.125rem; line-height: 1.6; }
+.hm-wrap { max-width: 760px; margin: 0 auto; }
+.hm-page section { margin-bottom: 2.75rem; }
+.hm-page h1, .hm-page h2, .hm-page h3, .hm-page h4 { text-align: left; text-shadow: none; }
+.hm-page h1 { color: #fff; font-size: 2.2rem; line-height: 1.2; margin-bottom: 1rem; }
+.hm-page h2 { color: #fff; font-size: 1.65rem; line-height: 1.25; margin-bottom: 0.9rem; }
+.hm-page h3 { color: #fff; font-size: 1.25rem; line-height: 1.35; margin-bottom: 0.4rem; }
+.hm-page h4 { color: #fff; font-size: 1.1rem; line-height: 1.4; margin: 1.5rem 0 0.5rem; }
+.hm-page ul, .hm-page ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+.hm-page li { margin-bottom: 0.6rem; }
+.hm-page p a { color: #ffd166; text-decoration: underline; overflow-wrap: anywhere; }
+
+.hm-buttons { display: flex; gap: 0.75rem; }
+.hm-buttons .hm-button { flex: 1; max-width: 14rem; }
+.hm-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
+  padding: 0.6rem 1.5rem; border-radius: 999px; background: #c84b54; color: #fff;
+  font-size: 1.15rem; font-weight: 700; line-height: 1.25; text-align: center;
+}
+.hm-button:hover { background: #b03f48; color: #fff; text-decoration: none; }
+.hm-page a:focus-visible, .hm-page summary:focus-visible, .hm-strip:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+.hm-version, .hm-small { font-size: 1rem; margin-top: 1rem; color: rgba(255,255,255,0.7); }
+.hm-date { color: #ffd166; font-size: 1rem; }
+
+/* The strip holds eight small screenshots, so on a phone it scrolls sideways
+   at a readable size instead of shrinking to the width of the screen. */
+.hm-strip { overflow-x: auto; margin: 0 -1.25rem 2.75rem; padding: 0 1.25rem; -webkit-overflow-scrolling: touch; }
+.hm-strip img { display: block; height: 260px; width: auto; max-width: none; border-radius: 12px; }
+
+@media (min-width: 800px) { .hm-strip { margin-left: 0; margin-right: 0; padding: 0; } .hm-strip img { width: 100%; height: auto; } }
+
+.hm-phone { display: flex; justify-content: center; margin-bottom: 2.75rem; }
+.hm-phone img { width: 60%; max-width: 240px; height: auto; border-radius: 18px; }
+
+.hm-features > div { margin-bottom: 1.75rem; }
+.hm-features p { margin-bottom: 0.5rem; }
+
+.hm-page details { border-top: 1px solid rgba(255,255,255,0.16); }
+.hm-page details:last-of-type { border-bottom: 1px solid rgba(255,255,255,0.16); }
+.hm-page summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 0; color: #fff; font-weight: 600; cursor: pointer; list-style: none; }
+.hm-page summary::-webkit-details-marker { display: none; }
+.hm-page summary::after { content: "+"; flex: none; color: #ffd166; font-size: 1.5rem; line-height: 1.2; }
+.hm-page details[open] summary::after { content: "−"; }
+.hm-answer { padding-bottom: 1rem; }
+</style>
