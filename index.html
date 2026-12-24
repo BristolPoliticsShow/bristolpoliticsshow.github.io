@@ -14,11 +14,28 @@ order: 1
 
     <section aria-labelledby="hm-get">
       <h2 id="hm-get">Get the App</h2>
-      <div class="hm-buttons">
-        <a class="hm-button" href="https://apps.apple.com/us/app/the-bristol-politics-show/id1641301305">Apple</a>
-        <a class="hm-button" href="https://github.com/BristolPoliticsShow/app/releases/latest">Android</a>
+      <div class="hm-stores">
+        <a href="https://apps.apple.com/gb/app/the-bristol-politics-show/id1641301305"><img src="/assets/images/home/app-store-badge.svg" width="150" height="50" alt="Download on the App Store"></a>
+        <a class="hm-android" href="https://github.com/BristolPoliticsShow/app/releases/latest/download/app-release.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4.5-4.5M12 14 7.5 9.5M4.5 16v4h15v-4"/></svg>
+          <span><small>Download for</small> Android</span>
+        </a>
       </div>
       <p class="hm-version">Version 3.3.9 for iPhone and Android</p>
+      <details class="hm-install">
+        <summary>How to install on Android</summary>
+        <div class="hm-answer">
+          <ol>
+            <li>On your phone, tap <strong>Download for Android</strong>. The file is about 82 MB.</li>
+            <li>If you see “File might be harmful”, tap <strong>Download anyway</strong>. It's a standard Android warning for any app that isn't from Google Play.</li>
+            <li>When it has downloaded, open the file from the notification or your Downloads folder.</li>
+            <li>If Android blocks it, tap <strong>Settings</strong>, turn on <strong>Allow from this source</strong>, then go back.</li>
+            <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+          </ol>
+          <p>Already have the app? Install this version over the top. Don't uninstall the old one first, and your downloads will stay in the app.</p>
+          <p><a href="https://github.com/BristolPoliticsShow/app/releases">Release notes and older versions</a></p>
+        </div>
+      </details>
     </section>
 
     <div class="hm-strip" tabindex="0" role="region" aria-label="Pictures of the app, scroll sideways to see more">
@@ -172,8 +189,20 @@ order: 1
 .hm-page li { margin-bottom: 0.6rem; }
 .hm-page p a { color: #ffd166; text-decoration: underline; overflow-wrap: anywhere; }
 
-.hm-buttons { display: flex; gap: 0.75rem; }
-.hm-buttons .hm-button { flex: 1; max-width: 14rem; }
+/* The Android button copies the shape of Apple's badge. It isn't a Google Play
+   badge because the app isn't on Google Play. */
+.hm-stores { display: flex; gap: 0.75rem; }
+.hm-stores a { flex: 0 1 165px; aspect-ratio: 119.66 / 40; border-radius: 9px; }
+.hm-stores img { display: block; width: 100%; height: 100%; }
+.hm-android {
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  box-sizing: border-box; background: #000; border: 1px solid #a6a6a6; color: #fff;
+  font-family: -apple-system, "Helvetica Neue", Roboto, Arial, sans-serif;
+  font-size: 1.25rem; font-weight: 600; line-height: 1.05; white-space: nowrap;
+}
+.hm-android:hover { color: #fff; text-decoration: none; background: #1c1c1c; }
+.hm-android small { display: block; font-size: 0.68rem; font-weight: 500; line-height: 1.2; }
+.hm-android svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hm-button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem;
   padding: 0.6rem 1.5rem; border-radius: 999px; background: #c84b54; color: #fff;
