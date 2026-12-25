@@ -135,7 +135,7 @@ order: 1
 .hm-android small { display: block; font-size: 0.68rem; font-weight: 500; line-height: 1.2; }
 .hm-android svg { flex: none; width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .hm-page a:focus-visible, .hm-page summary:focus-visible { outline: 3px solid #dcb458; outline-offset: 3px; }
-.hm-version { font-size: 1rem; margin-top: 1rem; color: rgba(255,255,255,0.6); }
+.hm-version { font-size: 1rem; margin: 1rem 0 0; color: rgba(255,255,255,0.6); }
 .hm-date { color: #dcb458; font-size: 1rem; }
 
 .hm-phones { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2.75rem; }
@@ -149,4 +149,11 @@ order: 1
 .hm-page details[open] summary::after { content: "−"; }
 .hm-answer { padding-bottom: 1rem; }
 .hm-contact { margin-top: 1.25rem; }
+
+/* A small link under the buttons, not a full-width row like the Help questions. */
+.hm-page details.hm-install { border: 0; }
+.hm-install summary { justify-content: flex-start; align-items: center; gap: 0.6rem; width: fit-content; padding: 0.6rem 0; color: #dcb458; font-size: 1rem; font-weight: 400; text-decoration: underline; text-underline-offset: 0.2em; }
+.hm-page .hm-install summary::after { content: ""; width: 0.45rem; height: 0.45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.12rem) rotate(45deg); }
+.hm-page .hm-install[open] summary::after { content: ""; transform: translateY(0.12rem) rotate(225deg); }
+.hm-install .hm-answer { padding: 0.5rem 0 0; }
 </style>
