@@ -1,1 +1,14 @@
-{}
+{
+  "https://www.radio4all.net/files/tony@cultureshop.org.uk/NTBCFMPS-full-show-18Dec26.mp3": {
+    "audioSha256": "1e9d435a3fc069e0d717cf16ad19002e2c1555707b7e97f0ec436e8b38525b7a",
+    "note": "Included the first piece of music, which the detector missed",
+    "interludes": [{
+      "start": 8873.5,
+      "end": 9644.2,
+      "music": [
+        {"start": 8873.5, "end": 9060, "label": "Music 1"},
+        {"start": 9147.06, "end": 9644.2, "label": "Music 2"}
+      ]
+    }]
+  }
+}

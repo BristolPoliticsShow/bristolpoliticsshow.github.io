@@ -38,17 +38,23 @@
   ],
   "interludes": [
     {
-      "start": 9147.06,
+      "start": 8873.5,
       "end": 9644.2,
-      "startBasis": "first-music",
-      "reviewed": false,
       "music": [
+        {
+          "start": 8873.5,
+          "end": 9060,
+          "label": "Music 1"
+        },
         {
           "start": 9147.06,
           "end": 9644.2,
-          "label": "Music 1"
+          "label": "Music 2"
         }
-      ]
+      ],
+      "reviewed": true,
+      "startBasis": "reviewed"
     }
-  ]
+  ],
+  "reviewNote": "Included the first piece of music, which the detector missed"
 }
